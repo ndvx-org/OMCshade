@@ -16,7 +16,6 @@
 #include "window.hpp"
 #include "render/renderer.hpp"
 #include "util/flatten.hpp"
-#include "render/shaderutil.hpp"
 
 class OMCshade
 {

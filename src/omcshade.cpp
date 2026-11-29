@@ -1,7 +1,7 @@
 #include "omcshade.hpp"
 
 OMCshade::OMCshade()
-    : m_mainWorld(ExampleWorld::ExampleWorldMode::TRIANGLE),
+    : m_mainWorld(ExampleWorld::ExampleWorldMode::RECTANGLE),
       m_mainWindow(this->m_sharedPresent_resources, "OMCshade", 800, 600, nullptr, false)
 {
 

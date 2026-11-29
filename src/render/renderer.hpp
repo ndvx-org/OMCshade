@@ -16,7 +16,6 @@
 #include <GLFW/glfw3.h>
 
 #include "../util/flatten.hpp"
-#include "shaderutil.hpp"
 #include "../world/example_world.hpp"
 
 class Renderer
@@ -27,6 +26,30 @@ class Renderer
             private:
                 const std::variant<std::string, std::string_view> vertexShaderSource;
                 const std::variant<std::string, std::string_view> fragmentShaderSource;
+
+                static GLuint compileShader(const GladGLContext& gl, GLenum p_shaderType, const char* p_shaderSource)
+                {
+                    GLuint shader = gl.CreateShader(p_shaderType);
+                    gl.ShaderSource(shader, 1, &p_shaderSource, nullptr);
+                    gl.CompileShader(shader);
+                    if
+                    (!(
+                        [shader, &gl]() -> bool
+                        {
+                            GLint success;
+                            gl.GetShaderiv(shader, GL_COMPILE_STATUS, &success);
+                            return success != GL_FALSE;
+                        }()
+                    ))
+                    {
+                        using namespace std::string_literals;
+                        char log[2048];
+                        gl.GetShaderInfoLog(shader, sizeof(log), nullptr, log);
+                        gl.DeleteShader(shader);
+                        throw std::runtime_error("Failed to compile shared present shader: "s + log);
+                    }
+                    return shader;
+                }
             public:
                 constexpr ShaderPack(const std::string& p_vertexShaderSource, const std::string& p_fragmentShaderSource)
                     : vertexShaderSource(p_vertexShaderSource), fragmentShaderSource(p_fragmentShaderSource) {};
@@ -52,7 +75,8 @@ class Renderer
 
                     return ShaderPack(vertexShaderSource, fragmentShaderSource);
                 }
-                constexpr GLuint build(const GladGLContext& gl) const
+
+                GLuint build(const GladGLContext& gl) const
                 {
                     // Compile shaders and link shader program
                     GLuint vertexShader = compileShader(gl, GL_VERTEX_SHADER, vs().data());
@@ -85,6 +109,7 @@ class Renderer
 
                     return shaderProgram;
                 }
+
                 constexpr std::string_view vs() const noexcept
                 {
                     if(std::holds_alternative<std::string>(vertexShaderSource))
@@ -92,6 +117,7 @@ class Renderer
                     else
                         return std::get<std::string_view>(vertexShaderSource);
                 }
+
                 constexpr std::string_view fs() const noexcept
                 {
                     if(std::holds_alternative<std::string>(fragmentShaderSource))
@@ -245,7 +271,34 @@ class ExampleRenderer : public Renderer
         
         void render() override;
 
-        constexpr static std::span<const ShaderPack> m_shaderPacks();
+        constexpr static std::span<const Renderer::ShaderPack> m_shaderPacks()
+        {
+            static const std::array result =
+            {
+                ShaderPack::read
+                (
+                    "data/shader/example/orange_fragments.glvs",
+                    "data/shader/example/orange_fragments.glfs"
+                ),
+                ShaderPack::read
+                (
+                    "data/shader/example/red_vertices.glvs",
+                    "data/shader/example/red_vertices.glfs"
+                ),
+                ShaderPack::read
+                (
+                    "data/shader/example/fragment_color_from_world_object.glvs",
+                    "data/shader/example/fragment_color_from_world_object.glfs"
+                ),
+                ShaderPack::read
+                (
+                    "data/shader/example/vertex_color_from_object_data.glvs",
+                    "data/shader/example/vertex_color_from_object_data.glfs"
+                )
+            };
+
+            return std::span<const ShaderPack>(result);
+        }
     protected:
         static constexpr std::span<const float> m_triangle();
         static constexpr std::pair<std::span<const float>, std::span<const unsigned int>> m_rectangle();
@@ -260,5 +313,3 @@ class ExampleRenderer : public Renderer
 };
 
 #endif // RENDERER_HPP
-
-#include "example_shaders.hpp"

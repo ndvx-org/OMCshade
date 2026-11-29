@@ -75,7 +75,6 @@ void ExampleRenderer::render()
 
     gl.Enable(GL_DEPTH_TEST);
     gl.DepthFunc(GL_LESS);
-    gl.Disable(GL_BLEND);
 
     gl.UseProgram(m_shaderProgram);
     Color worldColor = m_world.get_worldColor();
