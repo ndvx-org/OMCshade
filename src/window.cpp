@@ -1,8 +1,5 @@
 #include "window.hpp"
 
-#include "omcshade.hpp"
-
-
 Window::Window
 (
     SharedPresent_resources& p_sharedPresent_resources, std::string p_title,
@@ -26,11 +23,15 @@ Window& Window::init()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
+    GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+    float sx = 1.0f, sy = 1.0f;
+    glfwGetMonitorContentScale(monitor, &sx, &sy);
+
     m_glfwWindow = std::unique_ptr<GLFWwindow, std::function<decltype(glfwDestroyWindow)>>
     (
         glfwCreateWindow
         (
-            m_width, m_height,
+            float(m_width) / sx, float(m_height) / sy,
             m_title.c_str(), nullptr, m_sharedWindow ? m_sharedWindow->m_glfwWindow.get() : nullptr
         ),
         &glfwDestroyWindow
@@ -39,6 +40,15 @@ Window& Window::init()
     if(!m_glfwWindow)
         throw std::runtime_error("Failed to create GLFW window");
     
+    float wsx = 1.0f, wsy = 1.0f;
+    glfwGetWindowContentScale(m_glfwWindow.get(), &wsx, &wsy);
+    if(std::abs(wsx - sx) > 0.01f || std::abs(wsy - sy) > 0.01f) {
+        glfwSetWindowSize(m_glfwWindow.get(),
+            static_cast<int>(std::lround(m_width / wsx)),
+            static_cast<int>(std::lround(m_height / wsy)));
+        glfwPollEvents();
+    }
+
     glfwSetWindowUserPointer(m_glfwWindow.get(), this);
 
     glfwMakeContextCurrent(m_glfwWindow.get());
