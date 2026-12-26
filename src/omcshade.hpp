@@ -1,13 +1,8 @@
 #ifndef OMCSHADE_HPP
 #define OMCSHADE_HPP
 
-#include <vector>
-#include <array>
-#include <string>
 #include <functional>
-#include <thread>
 #include <chrono>
-#include <ranges>
 
 #include <glad/gl.h>
 #define GLFW_INCLUDE_NONE
@@ -15,10 +10,17 @@
 
 #include "window.hpp"
 #include "render/renderer.hpp"
-#include "util/flatten.hpp"
+#include "util/scopeguard.hpp"
 
 class OMCshade
 {
+    ScopeGuard ___s
+    {
+        []()
+        {
+            glfwTerminate();
+        }
+    };
     private:
         ExampleWorld m_mainWorld;
         Window m_mainWindow;

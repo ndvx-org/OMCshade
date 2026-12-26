@@ -1,7 +1,9 @@
 #include "omcshade.hpp"
 
+#include <thread>
+
 OMCshade::OMCshade()
-    : m_mainWorld(ExampleWorld::ExampleWorldMode::RECTANGLE),
+    : m_mainWorld(ExampleWorld::ExampleWorldMode::TRIANGLE),
       m_mainWindow(this->m_sharedPresent_resources, "OMCshade", 800, 600, nullptr, false)
 {
 
@@ -76,7 +78,6 @@ OMCshade::~OMCshade()
         m_sharedPresent_resources.m_Shader = 0;
     }
     m_sharedPresent_resources.m_uniformLocation_Texture = -1;
-    glfwTerminate();
 }
 
 void OMCshade::run()
