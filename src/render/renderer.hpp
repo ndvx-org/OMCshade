@@ -188,7 +188,10 @@ class Renderer
             gl.BindFramebuffer(GL_FRAMEBUFFER, 0);
 
             if(status != GL_FRAMEBUFFER_COMPLETE)
+            {
+                destroy();
                 throw std::runtime_error("Framebuffer is incomplete (" + std::to_string(status) + ")");
+            }
             
         }
 
