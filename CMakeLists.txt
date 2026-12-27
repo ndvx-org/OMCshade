@@ -71,3 +71,9 @@ add_executable(
   src/world/example_world.cpp
 )
 target_link_libraries(omcshade PRIVATE glad glfw)
+
+add_custom_command(TARGET omcshade POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${CMAKE_CURRENT_SOURCE_DIR}/data"
+    "$<TARGET_FILE_DIR:omcshade>/data"
+)
