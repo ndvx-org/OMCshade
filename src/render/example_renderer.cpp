@@ -88,7 +88,7 @@ void ExampleRenderer::render()
     switch(m_world.get_mode())
     {
         case ExampleWorld::ExampleWorldMode::TRIANGLE:
-            gl.DrawArrays(GL_TRIANGLES, 0, m_triangle().size() / 3); // Each vertex has 3 components (x, y, z)
+            gl.DrawArrays(GL_TRIANGLES, 0, m_triangle().size() / 7); // Each vertex has 7 components (x, y, z, r, g, b, a)
             break;
         case ExampleWorld::ExampleWorldMode::RECTANGLE:
             gl.DrawElements(GL_TRIANGLES, m_rectangle().second.size(), GL_UNSIGNED_INT, 0);
