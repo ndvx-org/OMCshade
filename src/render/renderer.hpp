@@ -4,8 +4,6 @@
 #include <array>
 #include <stdexcept>
 #include <span>
-#include <optional>
-#include <map>
 #include <string>
 #include <filesystem>
 #include <fstream>
@@ -15,7 +13,6 @@
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 
-#include "../util/flatten.hpp"
 #include "../world/example_world.hpp"
 
 class Renderer
@@ -222,7 +219,7 @@ class Renderer
         * Reinitializes the Renderer.
         * This will destroy the current resources and create new ones.
         */
-        void reinit()
+        virtual void reinit()
         {
             destroy();
             init();
@@ -268,7 +265,7 @@ class ExampleRenderer : public Renderer
             ShaderPack p_shaderPack,
             ExampleWorld& p_world
         );
-        ~ExampleRenderer();
+        ~ExampleRenderer() { destroy(); }
         
         void render() override;
 
@@ -311,6 +308,15 @@ class ExampleRenderer : public Renderer
 
         const ExampleWorld& m_world;
         const ShaderPack m_shaderPack;
+        
+        void init();
+        void destroy();
+        void reinit() override
+        {
+            destroy();
+            Renderer::reinit();
+            init();
+        }
 };
 
 #endif // RENDERER_HPP

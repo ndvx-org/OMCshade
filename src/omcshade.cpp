@@ -1,5 +1,7 @@
 #include "omcshade.hpp"
 
+#include "util/flatten.hpp"
+
 #include <thread>
 
 OMCshade::OMCshade()

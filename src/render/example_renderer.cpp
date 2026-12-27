@@ -1,5 +1,7 @@
 #include "renderer.hpp"
 
+#include "../util/flatten.hpp"
+
 ExampleRenderer::ExampleRenderer
 (
     const GladGLContext& p_gl, GLFWwindow* p_glContext,
@@ -9,6 +11,11 @@ ExampleRenderer::ExampleRenderer
 )
     : Renderer(p_gl, p_glContext, p_width, p_height),
     m_world(p_world), m_shaderPack(p_shaderPack)
+{
+    init();
+}
+
+void ExampleRenderer::init()
 {
     glfwMakeContextCurrent(glContext);
 
@@ -62,13 +69,12 @@ ExampleRenderer::ExampleRenderer
     gl.VertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, 7 * sizeof(float), (void*)(3 * sizeof(float)));
     gl.EnableVertexAttribArray(1);
 }
-
-ExampleRenderer::~ExampleRenderer()
+void ExampleRenderer::destroy()
 {
-    if(m_VAO)
+    if(m_shaderProgram)
     {
-        gl.DeleteVertexArrays(1, &m_VAO);
-        m_VAO = 0;
+        gl.DeleteProgram(m_shaderProgram);
+        m_shaderProgram = 0;
     }
     if(m_VBO)
     {
@@ -80,10 +86,10 @@ ExampleRenderer::~ExampleRenderer()
         gl.DeleteBuffers(1, &m_EBO);
         m_EBO = 0;
     }
-    if(m_shaderProgram)
+    if(m_VAO)
     {
-        gl.DeleteProgram(m_shaderProgram);
-        m_shaderProgram = 0;
+        gl.DeleteVertexArrays(1, &m_VAO);
+        m_VAO = 0;
     }
 }
 
