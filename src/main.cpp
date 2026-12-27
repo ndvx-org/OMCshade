@@ -1,33 +1,21 @@
-#define GLFW_INCLUDE_NONE
-#include <GLFW/glfw3.h>
+#include <iostream>
 
-#include <cstdio>
-
-namespace {
-void glfwErrorCallback(int errorCode, const char* description) {
-    std::fprintf(stderr, "GLFW error (%d): %s\n", errorCode, description);
-}
-}  // namespace
+#include "omcshade.hpp"
 
 int main() {
-    glfwSetErrorCallback(glfwErrorCallback);
-
-    if (glfwInit() == GLFW_FALSE) {
-        return 1;
+    try
+    {
+        OMCshade().run();
     }
-
-    glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
-    GLFWwindow* window = glfwCreateWindow(800, 600, "OMCshade", nullptr, nullptr);
-    if (window == nullptr) {
-        glfwTerminate();
-        return 1;
+    catch (const std::exception& e)
+    {
+        std::cerr << "Error: " << e.what() << " (" << typeid(e).name() << ")" << std::endl;
+        return -1;
     }
-
-    while (!glfwWindowShouldClose(window)) {
-        glfwWaitEvents();
+    catch (...)
+    {
+        std::cerr << "Unknown error occurred." << std::endl;
+        return -1;
     }
-
-    glfwDestroyWindow(window);
-    glfwTerminate();
     return 0;
 }

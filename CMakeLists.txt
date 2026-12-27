@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(OMCshade LANGUAGES CXX)
+project(OMCshade LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -57,5 +57,28 @@ if(NOT TARGET glfw)
   FetchContent_MakeAvailable(glfw)
 endif()
 
-add_executable(omcshade src/main.cpp)
-target_link_libraries(omcshade PRIVATE glfw)
+add_library(glad STATIC
+    ext/glad/src/gl.c
+)
+
+target_include_directories(glad PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/ext/glad/include
+)
+
+include_directories(SYSTEM "ext/glad/include")
+add_executable(
+  omcshade
+  src/main.cpp
+  src/omcshade.cpp
+  src/window.cpp
+  src/render/example_renderer.cpp
+  src/world/world.cpp
+  src/world/example_world.cpp
+)
+target_link_libraries(omcshade PRIVATE glad glfw)
+
+add_custom_command(TARGET omcshade POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${CMAKE_CURRENT_SOURCE_DIR}/data"
+    "$<TARGET_FILE_DIR:omcshade>/data"
+)
