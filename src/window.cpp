@@ -107,6 +107,8 @@ Window& Window::initPresentation()
 
 Window::~Window()
 {
+    m_renderTargets.clear();
+
     glfwMakeContextCurrent(m_glfwWindow.get());
     if(m_presentVAO)
     {
