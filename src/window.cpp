@@ -66,6 +66,8 @@ Window& Window::init()
         [](GLFWwindow* window, int width, int height)
         {
             Window* w = static_cast<Window*>(glfwGetWindowUserPointer(window));
+            w->m_width = static_cast<unsigned int>(width);
+            w->m_height = static_cast<unsigned int>(height);
             w->gl().Viewport(0, 0, width, height);
             if(w->m_resizeCallback)
                 w->m_resizeCallback(width, height);
