@@ -80,6 +80,25 @@ OMCshade::~OMCshade()
     m_sharedPresent_resources.m_uniformLocation_Texture = -1;
 }
 
+OMCshade& OMCshade::tps(int p_ticksPerSecond)
+{
+    m_ticksPerSecond = p_ticksPerSecond;
+    return *this;
+}
+OMCshade& OMCshade::fps(int p_maxFramesPerSecond)
+{
+    m_maxFramesPerSecond = p_maxFramesPerSecond;
+    return *this;
+}
+int OMCshade::tps() const
+{
+    return m_ticksPerSecond;
+}
+int OMCshade::fps() const
+{
+    return m_maxFramesPerSecond;
+}
+
 void OMCshade::run()
 {
     // The first tick and frame should happen immediately, so we set the next tick and frame to now.
