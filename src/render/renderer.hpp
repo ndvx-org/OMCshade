@@ -43,7 +43,7 @@ class Renderer
                         char log[2048];
                         gl.GetShaderInfoLog(shader, sizeof(log), nullptr, log);
                         gl.DeleteShader(shader);
-                        throw std::runtime_error("Failed to compile shared present shader: "s + log);
+                        throw std::runtime_error("Failed to compile OpenGL shader: "s + log);
                     }
                     return shader;
                 }
