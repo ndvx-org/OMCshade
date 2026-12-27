@@ -24,7 +24,7 @@ OMCshade::OMCshade()
     gl.BufferData
     (
         GL_ARRAY_BUFFER,
-        m_rendererOutput_QuadVertices().size() * sizeof(std::array<float, 4>),
+        m_rendererOutput_QuadVertices().size() * sizeof(float),
         m_rendererOutput_QuadVertices().data(),
         GL_STATIC_DRAW
     );
