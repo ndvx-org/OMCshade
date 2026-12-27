@@ -42,6 +42,11 @@ if(NOT TARGET glfw)
     endif()
   elseif(WIN32 OR APPLE)
     # GLFW selects the native platform backend on Windows and macOS.
+    if(WIN32)
+      set(GLFW_BUILD_WIN32 ON CACHE BOOL "" FORCE)
+    elseif(APPLE)
+      set(GLFW_BUILD_COCOA ON CACHE BOOL "" FORCE)
+    endif()
     set(GLFW_BUILD_NULL OFF CACHE BOOL "" FORCE)
   endif()
   FetchContent_Declare(
