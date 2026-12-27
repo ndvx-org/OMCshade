@@ -1,4 +1,5 @@
 #include "window.hpp"
+#include <cmath>
 
 Window::Window
 (
