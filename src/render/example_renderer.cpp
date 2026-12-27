@@ -63,6 +63,30 @@ ExampleRenderer::ExampleRenderer
     gl.EnableVertexAttribArray(1);
 }
 
+ExampleRenderer::~ExampleRenderer()
+{
+    if(m_VAO)
+    {
+        gl.DeleteVertexArrays(1, &m_VAO);
+        m_VAO = 0;
+    }
+    if(m_VBO)
+    {
+        gl.DeleteBuffers(1, &m_VBO);
+        m_VBO = 0;
+    }
+    if(m_EBO)
+    {
+        gl.DeleteBuffers(1, &m_EBO);
+        m_EBO = 0;
+    }
+    if(m_shaderProgram)
+    {
+        gl.DeleteProgram(m_shaderProgram);
+        m_shaderProgram = 0;
+    }
+}
+
 void ExampleRenderer::render()
 {
     if(m_fbo == 0)

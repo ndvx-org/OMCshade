@@ -268,6 +268,7 @@ class ExampleRenderer : public Renderer
             ShaderPack p_shaderPack,
             ExampleWorld& p_world
         );
+        ~ExampleRenderer();
         
         void render() override;
 
